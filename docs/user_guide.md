@@ -1,4 +1,3 @@
-```markdown
 # Guia de Execução e Uso: Motor de Forecast MRP
 
 Este documento detalha as dependências e o comportamento da extração desenvolvida. 
