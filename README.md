@@ -22,18 +22,19 @@ graph LR
 ```
 ## 🛠️ A Solução Técnica
 
-* **Modularização Avançada com CTEs:** O fluxo foi dividido logicamente (Base de matrizes, cálculo de demandas, unificação temporal) para facilitar a manutenção e leitura.
+* **Modularização Avançada com CTEs:** O fluxo foi dividido logicamente (base de matrizes, histórico de consumo, cálculo de demandas e unificação temporal) para facilitar a manutenção e legibilidade.
 
-* **Manipulação de Arrays (Cross Join & Multiset):** Utilização de REGEXP_SUBSTR combinada com geração dinâmica de linhas via CONNECT BY LEVEL para processar dados armazenados em listas delimitadas por vírgula no banco de origem.
+* **Manipulação de Arrays (Cross Join & Multiset):** Utilização de REGEXP_SUBSTR combinada com geração dinâmica de linhas via CONNECT BY LEVEL para normalizar parâmetros armazenados em listas delimitadas no banco de origem.
 
-* **Expansão Temporal (LATERAL JOIN):** Abordagem otimizada para projetar meses futuros gerando o "esqueleto" do calendário automaticamente, sem depender de uma dimensão de tempo estática.
+* **Mapeamento de Materiais Equivalentes:** Cruzamento de códigos alternativos para garantir que o saldo físico e o histórico de consumo reflitam a disponibilidade real do insumo na fábrica.
 
-* **Window Functions (SUM OVER, LAG):** Empregadas para calcular o saldo acumulado (Running Total) e resgatar saldos iniciais projetados, com processamento em memória muito superior a sub-queries correlacionadas.
+* **Expansão Temporal (LATERAL JOIN):** Abordagem otimizada para projetar meses futuros gerando o calendário dinamicamente, sem depender de uma tabela de dimensão de tempo estática.
+* **Window Functions (SUM OVER, LAG):** Empregadas para calcular o saldo acumulado (Running Total) e transportar saldos projetados mês a mês, com performance superior a subqueries correlacionadas. 
 
 ## 🚀 Impacto Esperado (ou Real)
 
-* **Eficiência Operacional:** Redução radical do tempo gasto em tarefas operacionais, mitigando a consolidação de planilhas.
+* **Eficiência Operacional:** Eliminação do trabalho manual de consolidação em Excel, liberando o time de MRP para análises estratégicas.
 
-* **Maior Acuracidade Estratégica:** Projeção confiável do "Estoque Projetado" considerando as compras pendentes e a produção em fila, essencial para matérias-primas com alto Lead Time (importadas).
+* **Acuracidade e Rastreabilidade:** Projeção confiável do estoque futuro considerando compras em trânsito, produção em fila e histórico real, com documentação comercial vinculada diretamente no ERP.
 
-* **Escalabilidade & Governança:** Centralização da lógica da "verdade do dado" dentro do Banco de Dados, permitindo que a camada semântica no BI foque exclusivamente em visualizações e cruzamentos de alto nível.
+* **Governança de Dados:** Centralização da regra de negócio na camada de banco de dados, garantindo uma fonte única da verdade para relatórios operacionais e dashboards de BI.
